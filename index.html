@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carlos Morán — Full Stack Developer</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f9f9f9;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --border: #e5e7eb;
+    --radius: 12px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; background: rgba(249,249,249,0.9);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    z-index: 100; padding: 0 2rem;
+  }
+  .nav-inner { max-width: 1000px; margin: auto; display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .nav-logo { font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  section { padding: 100px 2rem; }
+  .container { max-width: 1000px; margin: auto; }
+
+  #hero { min-height: 100vh; display: flex; align-items: center; padding-top: 60px; }
+  .hero-content { max-width: 680px; }
+  .hero-badge { display: inline-block; background: var(--accent-light); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; margin-bottom: 1.5rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .hero-title { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .hero-title span { color: var(--accent); }
+  .hero-sub { font-size: 1.15rem; color: var(--muted); margin-bottom: 2.5rem; max-width: 520px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border); margin-left: 12px; }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-scroll { margin-top: 5rem; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 0.85rem; }
+  .scroll-line { width: 40px; height: 1px; background: var(--muted); }
+
+  #sobre { background: var(--surface); }
+  .section-label { font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 1.05rem; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat-card { background: var(--bg); border-radius: var(--radius); padding: 1.5rem; text-align: center; border: 1px solid var(--border); }
+  .stat-num { font-size: 2.2rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .skills-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+  .skill-tag { background: var(--accent-light); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+
+  /* PROJECTS - WIP */
+  #proyectos { background: var(--bg); }
+  .wip-wrapper { margin-top: 3rem; border: 2px dashed var(--border); border-radius: var(--radius); padding: 4rem 2rem; text-align: center; }
+  .wip-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .wip-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .wip-sub { color: var(--muted); font-size: 0.95rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .project-card a { text-decoration: none; color: var(--text); }
+  .project-card a:hover { color: var(--accent); }
+  .project-card {
+    background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border);
+    overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .card-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+  .card-body { padding: 1.5rem; }
+  .card-type { font-size: 0.75rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+  .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .card-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .card-tag { background: var(--bg); border: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; padding: 2px 10px; border-radius: 20px; }
+
+  /* CONTACT */
+  #contacto { background: var(--surface); }
+  .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info p { color: var(--muted); font-size: 1.05rem; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--border); transition: all 0.2s; font-size: 0.95rem; word-break: break-all; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .contact-link-icon { min-width: 36px; height: 36px; background: var(--accent-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
+    border-radius: 8px; font-size: 0.95rem; font-family: inherit;
+    background: var(--bg); color: var(--text); transition: border-color 0.2s; outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit { width: 100%; }
+  .form-success { display: none; background: #f0fdf4; border: 1.5px solid #86efac; color: #16a34a; border-radius: var(--radius); padding: 1rem 1.5rem; text-align: center; font-weight: 600; margin-top: 1rem; }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 700px) {
+    .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">Carlos<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre mí</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-content fade-in">
+      <div class="hero-badge">Disponible para proyectos</div>
+      <h1 class="hero-title">Hola, soy<br><span>Carlos Morán</span></h1>
+      <p class="hero-sub">Desarrollador Full Stack especializado en aplicaciones web y móviles. Convierto ideas en productos digitales rápidos, escalables y con gran experiencia de usuario.</p>
+      <div>
+        <a href="#proyectos" class="btn btn-primary">Ver proyectos →</a>
+        <a href="#contacto" class="btn btn-outline">Contactar</a>
+      </div>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        Scroll para explorar
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="sobre">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <div class="section-label">Sobre mí</div>
+        <h2 class="section-title">Código limpio,<br>resultados reales</h2>
+        <p>Soy un desarrollador Full Stack apasionado por crear soluciones digitales que marcan la diferencia. Con experiencia tanto en frontend como en backend, diseño aplicaciones que combinan rendimiento con una interfaz intuitiva.</p>
+        <p>Me especializo en tecnologías modernas del ecosistema JavaScript y tengo experiencia en el ciclo completo de desarrollo, desde la arquitectura hasta el despliegue en producción.</p>
+        <div class="skills-row">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Next.js</span>
+          <span class="skill-tag">Vercel</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Supabase</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Inteligencia Artificial</span>
+          <span class="skill-tag">CI/CD</span>
+        </div>
+      </div>
+      <div class="about-stats fade-in">
+        <div class="stat-card">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <!-- <div class="stat-card">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Proyectos completados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Clientes satisfechos</div> 
+        </div> -->
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Compromiso</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS - WIP -->
+<section id="proyectos">
+  <div class="container fade-in">
+    <div class="section-label">Proyectos</div>
+    <h2 class="section-title">Trabajo destacado</h2>
+    <!--<div class="wip-wrapper">
+      <div class="wip-icon">🚧</div>
+      <div class="wip-title">Próximamente</div>
+      <div class="wip-sub">Estoy preparando mis proyectos destacados. ¡Vuelve pronto!</div>
+    </div>
+    -->
+    <div class="projects-grid">
+      <div class="project-card fade-in"><a href="https://visuacci.netlify.app/" target="_blank" >
+        <div class="card-thumb" style="background:#eff6ff">🚗</div>
+        <div class="card-body">
+          <div class="card-type">React Web App</div>
+          <div class="card-title">Herramienta visualizacion de accidentes</div>
+          <div class="card-desc">Pagina web, hecha con React y Konva-react para replicar graficamente un accidente de vehiculos, con posibilidad de exportar e importar escenas.</div>
+          <div class="card-tags">
+            <span class="card-tag">React</span>
+            <span class="card-tag">Konva</span>
+            <span class="card-tag">Netlify</span>
+          </div>
+        </div>
+      </div></a>
+      <div class="project-card fade-in"><a href="https://subtrack-c55ml.vercel.app/" target="_blank" >
+        <div class="card-thumb" style="background:#eff6ff">💸</div>
+        <div class="card-body">
+          <div class="card-type">Web App</div>
+          <div class="card-title">Gestor de subscripciones</div>
+          <div class="card-desc">Plataforma online para gestionar las distintas subscripciones y dividirlas por categorías, asi como proveer graficos y estadisticas de las mismas.</div>
+          <div class="card-tags">
+            <span class="card-tag">Next.js</span>
+            <span class="card-tag">Supabase</span>
+            <span class="card-tag">Vercel</span>
+            <span class="card-tag">Auth</span>
+          </div>
+        </div>
+      </div></a>
+      <div class="project-card fade-in"><a href="https://famous-pasca-0f72ee.netlify.app/" target="_blank" >
+        <div class="card-thumb" style="background:#eff6ff">💪</div>
+        <div class="card-body">
+          <div class="card-type">Landing Page</div>
+          <div class="card-title">Unlimited Gym</div>
+          <div class="card-desc">Landing page para un gimnasio local con formulario de contacto, ubicacion en google maps y detalles de las clases y horarios.</div>
+          <div class="card-tags">
+            <span class="card-tag">HTML</span>
+            <span class="card-tag">CSS</span>
+            <span class="card-tag">Zapier</span>
+          </div>
+        </div>
+      </div></a>
+      <div class="project-card fade-in"><a href="https://lookcarnice.com/" target="_blank" >
+        <div class="card-thumb" style="background:#eff6ff">🛒</div>
+        <div class="card-body">
+          <div class="card-type">Tienda Online</div>
+          <div class="card-title">LookCarNice.com</div>
+          <div class="card-desc">Tienda online creada con Shopify para la venta de accesorios de vehiculos.</div>
+          <div class="card-tags">
+            <span class="card-tag">Shopify</span>
+            <span class="card-tag">E-Commerce</span>
+          </div>
+        </div>
+      </div></a>
+      <div class="project-card fade-in"><a href="https://carlos-simple-weather.vercel.app/" target="_blank" >
+        <div class="card-thumb" style="background:#eff6ff">🌤️</div>
+        <div class="card-body">
+          <div class="card-type">Web App</div>
+          <div class="card-title">Simple Weather App</div>
+          <div class="card-desc">Aplicación web simple para consultar el clima en cualquier ciudad del mundo.</div>
+          <div class="card-tags">
+            <span class="card-tag">Next.js</span>
+            <span class="card-tag">API</span>
+            <span class="card-tag">Vercel</span>
+          </div>
+        </div>
+      </div></a>
+      <div class="project-card fade-in"><a href="https://elegantexcuses.vercel.app/" target="_blank" >
+        <div class="card-thumb" style="background:#eff6ff">🤖</div>
+        <div class="card-body">
+          <div class="card-type">Web App</div>
+          <div class="card-title">Generador de excusas elegantes</div>
+          <div class="card-desc">Pequeña y divertida aplicacion para generar excusas en distintos tonos y contextos.</div>
+          <div class="card-tags">
+            <span class="card-tag">Next.js</span>
+            <span class="card-tag">AI</span>
+            <span class="card-tag">Vercel</span>
+          </div>
+        </div>
+      </div></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto">
+  <div class="container">
+    <div class="contact-wrapper">
+      <div class="contact-info fade-in">
+        <div class="section-label">Contacto</div>
+        <h2 class="section-title">¿Hablamos de<br>tu proyecto?</h2>
+        <p>Estoy disponible para proyectos freelance, colaboraciones o posiciones full-time. No dudes en escribirme.</p>
+        <div class="contact-links">
+          <a href="mailto:contact@carlosmoran.dev" class="contact-link">
+            <div class="contact-link-icon">✉️</div>
+            contact@carlosmoran.dev
+          </a>
+          <a href="https://www.linkedin.com/in/carlos-alberto-moran-lozano-2076a3186" target="_blank" rel="noopener" class="contact-link">
+            <div class="contact-link-icon">💼</div>
+            LinkedIn — Carlos Morán
+          </a>
+          <a href="https://github.com/carlos55ml" target="_blank" rel="noopener" class="contact-link">
+            <div class="contact-link-icon">🐙</div>
+            github.com/carlos55ml
+          </a>
+        </div>
+      </div>
+
+      <!-- FORMULARIO NETLIFY + ZAPIER -->
+      <div class="fade-in">
+        <form
+          name="contacto"
+          method="POST"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field"
+          id="contact-form"
+          netlify
+        >
+          <!-- Campo honeypot anti-spam -->
+          <input type="hidden" name="form-name" value="contacto">
+          <p style="display:none"><input name="bot-field"></p>
+
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">Enviar mensaje →</button>
+        </form>
+        <div class="form-success" id="form-success">✓ ¡Mensaje enviado! Te responderé pronto.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Carlos Morán · Desarrollador Full Stack</p>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 100);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // Netlify form submit handler
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const btn = form.querySelector('.form-submit');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+    try {
+      await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() });
+      form.style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    } catch {
+      btn.textContent = 'Error al enviar. Inténtalo de nuevo.';
+      btn.style.background = '#dc2626';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
