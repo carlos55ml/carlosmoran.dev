@@ -383,6 +383,7 @@
         <button class="chip" data-filter="all" aria-pressed="true">Todo</button>
         <button class="chip" data-filter="destacado" aria-pressed="false">Destacados</button>
         <button class="chip" data-filter="cliente" aria-pressed="false">Clientes</button>
+        <button class="chip" data-filter="android" aria-pressed="false">Android</button>
         <button class="chip" data-filter="experimento" aria-pressed="false">Experimentos</button>
       </div>
       <ul class="work reveal" id="work"></ul>
@@ -413,14 +414,14 @@
           <p>años desarrollando</p>
         </div>
         <div class="card c-stat reveal">
-          <span class="label">publicados</span>
+          <span class="label">proyectos</span>
           <div class="big" id="count-projects">6</div>
-          <p>proyectos en producción</p>
+          <p>proyectos construidos</p>
         </div>
         <div class="card c-stat reveal">
-          <span class="label">clientes</span>
-          <div class="big" id="count-clients">2</div>
-          <p>encargos reales</p>
+          <span class="label">android</span>
+          <div class="big" id="count-android">3</div>
+          <p>apps nativas</p>
         </div>
 
         <article class="card c-stack reveal">
@@ -569,67 +570,102 @@
    Mientras no haya captura se usa un degradado con el nombre. */
 const PROJECTS = [
   {
-    id: 'visuacci', cat: 'destacado', title: 'VisuAcci', kind: 'Aplicación web · React',
-    desc: 'Herramienta para reconstruir gráficamente accidentes de tráfico, con exportación e importación de escenas.',
-    tags: ['React', 'Konva', 'Netlify'], url: 'https://visuacci.netlify.app/', repo: null,
-    grad: ['#e8572a', '#7a2a10'], year: '[año]', role: 'Diseño y desarrollo',
-    problem: 'Explicar cómo ocurrió un accidente con texto o fotos sueltas es lento y poco claro. Hacía falta una forma rápida de dibujar la escena, colocar los vehículos y compartirla.',
-    solution: 'Un lienzo interactivo con React y react-konva donde se arrastran, giran y colocan vehículos y elementos de la vía. Las escenas se exportan a un archivo y se vuelven a importar para seguir editándolas.',
-    result: '[Añade aquí un resultado: quién lo usa, cuánto tiempo ahorra o qué aprendiste.]'
+    id: 'delifast', filters: ['destacado', 'android'], badge: 'Proyecto final DAM', title: 'DeliFast', kind: 'API · Web · Android',
+    desc: 'Plataforma de pedidos y reparto para pequeños negocios de hostelería: API, panel web y app Android.',
+    tags: ['Spring Boot', 'Next.js', 'Kotlin', 'Supabase'], demo: null,
+    repos: [
+      { label: 'Backend', href: 'https://github.com/carlos55ml/delifast-backend' },
+      { label: 'Web', href: 'https://github.com/carlos55ml/delifast-web' },
+      { label: 'App', href: 'https://github.com/carlos55ml/delifast-app' }
+    ],
+    grad: ['#2563eb', '#0b1f5c'], year: '2026', role: 'Full stack · en desarrollo',
+    problem: 'Los pequeños negocios de hostelería necesitan gestionar pedidos y repartos sin depender de grandes plataformas.',
+    solution: 'API REST con Java 21 y Spring Boot sobre Supabase (PostgreSQL, Auth y Realtime), panel web en Next.js para negocios, repartidores y administración, y app Android en Kotlin con Jetpack Compose para los clientes.',
+    result: null
   },
   {
-    id: 'subtrack', cat: 'destacado', title: 'SubTrack', kind: 'Aplicación web · Next.js',
-    desc: 'Gestor de suscripciones con categorías, gráficos y estadísticas de gasto.',
-    tags: ['Next.js', 'Supabase', 'Auth', 'Vercel'], url: 'https://subtrack-c55ml.vercel.app/', repo: null,
-    grad: ['#2a6be8', '#0d2a66'], year: '[año]', role: 'Full stack',
-    problem: 'Las suscripciones se acumulan y es fácil perder la cuenta de cuánto se gasta cada mes y en qué.',
-    solution: 'Aplicación con Next.js y Supabase: cuentas de usuario, suscripciones agrupadas por categorías y un panel con gráficos y estadísticas del gasto.',
-    result: '[Añade aquí un resultado o una decisión técnica de la que estés orgulloso.]'
+    id: 'visuacci', filters: ['destacado'], badge: 'Prueba técnica', title: 'VisuAcci', kind: 'Aplicación web · React',
+    desc: 'Recreación visual e interactiva de accidentes, con un modelo de datos exportable en JSON.',
+    tags: ['React', 'TypeScript', 'Konva', 'Vite'], demo: 'https://visuacci.netlify.app/',
+    repos: [{ label: 'Código', href: 'https://github.com/carlos55ml/visuacci-web-app' }],
+    shot: 'img/projects/visuacci.webp', grad: ['#e8572a', '#7a2a10'], year: '2026', role: 'Prueba técnica · insurtech',
+    problem: 'Prueba técnica para una empresa del sector insurtech: representar de forma visual cómo ocurrió un accidente.',
+    solution: 'Un lienzo con react-konva donde se añaden, arrastran, giran y editan vehículos, obstáculos y referencias de la vía. La escena se mantiene como JSON en tiempo real y se puede copiar, descargar e importar.',
+    result: null
   },
   {
-    id: 'lookcarnice', cat: 'cliente', title: 'LookCarNice', kind: 'Tienda online · Shopify',
-    desc: 'Tienda online de accesorios para vehículos, montada y configurada en Shopify.',
-    tags: ['Shopify', 'E-commerce'], url: 'https://lookcarnice.com/', repo: null,
-    grad: ['#1f9d55', '#0b3d22'], year: '[año]', role: 'Encargo de cliente',
-    problem: 'El cliente necesitaba vender sus accesorios en línea sin depender de un desarrollo a medida difícil de mantener.',
-    solution: 'Tienda en Shopify con catálogo, pasarela de pago y una configuración que el propio cliente puede gestionar.',
-    result: '[Añade aquí un dato: pedidos, tiempo de entrega del proyecto o una cita del cliente.]'
-  },
-  {
-    id: 'gym', cat: 'cliente', title: 'Unlimited Gym', kind: 'Landing page',
+    id: 'gym', filters: ['cliente'], badge: 'Cliente real', title: 'Unlimited Gym', kind: 'Landing page',
     desc: 'Landing para un gimnasio local con clases, horarios, mapa y formulario de contacto.',
-    tags: ['HTML', 'CSS', 'Zapier'], url: 'https://famous-pasca-0f72ee.netlify.app/', repo: null,
-    grad: ['#151513', '#4a4a44'], year: '[año]', role: 'Encargo de cliente',
+    tags: ['HTML', 'CSS', 'Zapier'], demo: 'https://famous-pasca-0f72ee.netlify.app/', repos: [],
+    shot: 'img/projects/gym.webp', grad: ['#151513', '#4a4a44'], year: '2026', role: 'Encargo de cliente',
     problem: 'El gimnasio no tenía presencia web y recibía las consultas por canales dispersos.',
     solution: 'Una landing ligera con las clases y horarios, ubicación en Google Maps y un formulario conectado con Zapier para recibir los contactos.',
-    result: '[Añade aquí un resultado: nuevas consultas, altas, etc.]'
+    result: null
   },
   {
-    id: 'excusas', cat: 'experimento', title: 'Excusas Elegantes', kind: 'Aplicación web · IA',
-    desc: 'Generador de excusas con IA en distintos tonos y contextos.',
-    tags: ['Next.js', 'IA', 'Vercel'], url: 'https://elegantexcuses.vercel.app/', repo: null,
-    grad: ['#8b5cf6', '#3b1d7a'], year: '[año]', role: 'Proyecto personal',
+    id: 'subtrack', filters: ['experimento'], title: 'SubTrack', kind: 'Aplicación web · Next.js',
+    desc: 'Gestor de suscripciones con categorías, gráficos y estadísticas de gasto.',
+    tags: ['Next.js', 'Supabase', 'Auth', 'Vercel'], demo: 'https://subtrack-c55ml.vercel.app/', repos: [],
+    grad: ['#0f766e', '#042f2e'], year: '2026', role: 'Proyecto personal',
+    problem: 'Proyecto para practicar una aplicación completa con usuarios y datos propios.',
+    solution: 'Next.js y Supabase: cuentas de usuario, suscripciones agrupadas por categorías y un panel con gráficos y estadísticas del gasto.',
+    result: null
+  },
+  {
+    id: 'ipeliculas', filters: ['android'], title: 'iPelículas', kind: 'App Android · Java',
+    desc: 'Cartelera de cine con ficha de cada película y acceso al cine más cercano en Google Maps.',
+    tags: ['Android', 'Java', 'Material'], demo: null,
+    repos: [{ label: 'Código', href: 'https://github.com/carlos55ml/iPelicula' }],
+    grad: ['#b45309', '#3b1a04'], year: '2026', role: 'Proyecto de DAM',
+    problem: 'Proyecto de Programación Multimedia y Dispositivos Móviles (2º DAM).',
+    solution: 'Cartelera en RecyclerView con tarjetas animadas, pantalla de detalle, permisos de ubicación en tiempo de ejecución y diseño adaptado a móvil, tablet y horizontal.',
+    result: null
+  },
+  {
+    id: 'pokedex', filters: ['android'], title: 'LePokedex', kind: 'App Android · Java',
+    desc: 'Pokédex para Android con listado filtrable, ficha de detalle y alta y edición de Pokémon.',
+    tags: ['Android', 'Java'], demo: null,
+    repos: [{ label: 'Código', href: 'https://github.com/carlos55ml/LePokedex' }],
+    grad: ['#dc2626', '#450a0a'], year: '2026', role: 'Proyecto de DAM',
+    problem: 'Práctica de desarrollo Android nativo con Java.',
+    solution: 'Listado con RecyclerView y filtros, vista de detalle, formulario para crear y editar, y pantalla de inicio e icono propios.',
+    result: null
+  },
+  {
+    id: 'lookcarnice', filters: ['experimento'], title: 'LookCarNice', kind: 'Tienda online · Shopify',
+    desc: 'Mi primera tienda online: accesorios para vehículos, montada y configurada en Shopify.',
+    tags: ['Shopify', 'E-commerce'], demo: 'https://lookcarnice.com/', repos: [],
+    grad: ['#1f9d55', '#0b3d22'], year: '2026', role: 'Proyecto personal',
+    problem: 'Primera prueba de tienda online: aprender a montar un e-commerce completo.',
+    solution: 'Tienda en Shopify con catálogo, pasarela de pago y configuración gestionable sin código.',
+    result: null
+  },
+  {
+    id: 'excusas', filters: ['experimento'], title: 'Excusa Elegante', kind: 'Aplicación web · IA',
+    desc: 'Rechaza con gracia: genera excusas con IA en distintos tonos y contextos.',
+    tags: ['Next.js', 'IA', 'Vercel'], demo: 'https://elegantexcuses.vercel.app/', repos: [],
+    shot: 'img/projects/excusas.webp', grad: ['#8b5cf6', '#3b1d7a'], year: '2026', role: 'Proyecto personal',
     problem: 'Un experimento divertido para practicar la integración de modelos de lenguaje en una app web.',
     solution: 'Next.js con una llamada a un modelo de IA que genera la excusa según el tono y el contexto elegidos.',
-    result: '[Añade aquí lo que aprendiste sobre prompts, costes o latencia.]'
+    result: null
   },
   {
-    id: 'weather', cat: 'experimento', title: 'Simple Weather', kind: 'Aplicación web',
-    desc: 'Consulta el tiempo de cualquier ciudad del mundo.',
-    tags: ['Next.js', 'API', 'Vercel'], url: 'https://carlos-simple-weather.vercel.app/', repo: null,
-    grad: ['#0ea5e9', '#0c4a6e'], year: '[año]', role: 'Proyecto personal',
+    id: 'weather', filters: ['experimento'], title: 'Pronóstico del Clima', kind: 'Aplicación web',
+    desc: 'El tiempo actual y la previsión a 5 días de cualquier ciudad del mundo.',
+    tags: ['Next.js', 'API', 'Vercel'], demo: 'https://carlos-simple-weather.vercel.app/', repos: [],
+    shot: 'img/projects/weather.webp', grad: ['#0ea5e9', '#0c4a6e'], year: '2026', role: 'Proyecto personal',
     problem: 'Practicar el consumo de una API externa y el despliegue en Vercel.',
-    solution: 'Aplicación Next.js que consulta una API meteorológica y muestra la previsión de la ciudad buscada.',
-    result: '[Opcional]'
+    solution: 'Aplicación Next.js con buscador de ciudades, condiciones actuales (humedad, viento, presión) y previsión de 5 días.',
+    result: null
   }
 ];
 
-const CAT_LABEL = { destacado: 'Destacado', cliente: 'Cliente real', experimento: 'Experimento' };
+const FILTER_LABEL = { destacado: 'Destacado', cliente: 'Cliente', android: 'Android', experimento: 'Experimento' };
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function thumbHTML(p) {
-  if (p.shot) return `<img src="${p.shot}" alt="Captura de ${esc(p.title)}" style="width:100%;height:100%;object-fit:cover">`;
+  if (p.shot) return `<img src="${p.shot}" alt="Captura de ${esc(p.title)}" style="width:100%;height:100%;object-fit:cover;object-position:top" loading="lazy">`;
   return `<div class="thumb" style="background:linear-gradient(135deg, ${p.grad[0]}, ${p.grad[1]})">
     <span class="bar"><i></i><i></i><i></i></span>
     <div><b>${esc(p.title)}</b><div style="margin-top:.4rem;opacity:.8">${esc(p.kind)}</div></div>
@@ -639,7 +675,7 @@ function thumbHTML(p) {
 /* ============ LISTA DE TRABAJO ============ */
 const work = $('#work');
 work.innerHTML = PROJECTS.map((p, i) => `
-  <li data-cat="${p.cat}">
+  <li data-filters="${p.filters.join(' ')}">
     <button class="work-row" data-id="${p.id}" aria-haspopup="dialog">
       <span class="work-num">${String(i + 1).padStart(2, '0')}</span>
       <span>
@@ -647,7 +683,7 @@ work.innerHTML = PROJECTS.map((p, i) => `
         <span class="work-desc" style="display:block">${esc(p.desc)}</span>
       </span>
       <span class="work-tags">
-        ${p.cat === 'cliente' ? '<span class="tag client">Cliente real</span>' : ''}
+        ${p.badge ? `<span class="tag ${p.filters.includes('cliente') ? 'client' : 'now'}">${esc(p.badge)}</span>` : ''}
         ${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}
       </span>
       <span class="work-go" aria-hidden="true">→</span>
@@ -657,7 +693,7 @@ work.innerHTML = PROJECTS.map((p, i) => `
 document.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
   document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
   const f = chip.dataset.filter;
-  work.querySelectorAll('li').forEach(li => li.classList.toggle('hidden', f !== 'all' && li.dataset.cat !== f));
+  work.querySelectorAll('li').forEach(li => li.classList.toggle('hidden', f !== 'all' && !li.dataset.filters.split(' ').includes(f)));
 }));
 
 work.querySelectorAll('.work-row').forEach(row => row.addEventListener('click', () => openCase(row.dataset.id)));
@@ -667,10 +703,14 @@ const drawer = $('#drawer');
 let lastFocus = null;
 function openCase(id) {
   const p = PROJECTS.find(x => x.id === id);
-  const isPh = s => s.startsWith('[');
+  const filterLabel = p.badge || FILTER_LABEL[p.filters[0]];
+  const links = [
+    p.demo ? `<a class="btn btn-primary" href="${p.demo}" target="_blank" rel="noopener">Ver demo <span class="arrow">↗</span></a>` : '',
+    ...p.repos.map(r => `<a class="btn btn-ghost" href="${r.href}" target="_blank" rel="noopener">${esc(r.label === 'Código' ? 'Código' : 'Código · ' + r.label)} <span class="arrow">↗</span></a>`)
+  ].join('');
   $('#drawer-content').innerHTML = `
     <div class="drawer-top">
-      <span class="label">Caso de estudio · ${CAT_LABEL[p.cat]}</span>
+      <span class="label">Caso de estudio · ${esc(filterLabel)}</span>
       <button class="icon-btn" id="drawer-close" aria-label="Cerrar">✕</button>
     </div>
     <span class="mono" style="color:var(--muted)">${esc(p.kind)}</span>
@@ -678,16 +718,14 @@ function openCase(id) {
     <p style="color:var(--muted)">${esc(p.desc)}</p>
     <div class="shot">${thumbHTML(p)}</div>
     <div class="meta">
-      <div><span class="label">Año</span><br>${isPh(p.year) ? `<span class="ph">${p.year}</span>` : p.year}</div>
+      <div><span class="label">Año</span><br>${esc(p.year)}</div>
       <div><span class="label">Rol</span><br>${esc(p.role)}</div>
       <div><span class="label">Stack</span><br>${p.tags.map(esc).join(', ')}</div>
     </div>
-    <h3>El problema</h3><p>${esc(p.problem)}</p>
-    <h3>La solución</h3><p>${esc(p.solution)}</p>
-    <h3>El resultado</h3><p>${isPh(p.result) ? `<span class="ph">${esc(p.result)}</span>` : esc(p.result)}</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="${p.url}" target="_blank" rel="noopener">Ver demo <span class="arrow">↗</span></a>
-      ${p.repo ? `<a class="btn btn-ghost" href="${p.repo}" target="_blank" rel="noopener">Código</a>` : `<span class="btn btn-ghost" title="Añade el enlace al repositorio en PROJECTS" style="opacity:.5;cursor:default">Código <span class="ph" style="margin-left:.3rem">pendiente</span></span>`}
+    <h3>El contexto</h3><p>${esc(p.problem)}</p>
+    <h3>Qué hice</h3><p>${esc(p.solution)}</p>
+    ${p.result ? `<h3>El resultado</h3><p>${esc(p.result)}</p>` : ''}
+    ${links ? `<div class="actions">${links}</div>` : ''}
     </div>`;
   lastFocus = document.activeElement;
   drawer.hidden = false;
@@ -767,7 +805,7 @@ $('#marquee').innerHTML = [...STACK, ...STACK].map(s => `<span>${s}</span>`).joi
 
 // Contadores a partir de los datos
 $('#count-projects').textContent = PROJECTS.length;
-$('#count-clients').textContent = PROJECTS.filter(p => p.cat === 'cliente').length;
+$('#count-android').textContent = PROJECTS.filter(p => p.filters.includes('android')).length;
 
 // Reloj en hora de España
 const fmt = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
