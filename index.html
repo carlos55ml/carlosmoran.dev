@@ -108,7 +108,7 @@
   kbd { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
 
   /* ---------- HERO ---------- */
-  .hero { padding: clamp(4rem, 10vw, 8rem) 0 clamp(3rem, 6vw, 5rem); }
+  .hero { padding-top: clamp(4rem, 10vw, 8rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
   .status {
     display: inline-flex; align-items: center; gap: .6rem;
     font-family: var(--mono); font-size: .78rem; color: var(--muted);
@@ -508,7 +508,7 @@
         </li>
       </ul>
       <div class="cv-row reveal">
-        <a href="#" class="btn btn-ghost" aria-disabled="true" title="Sube tu CV y enlázalo aquí">Descargar CV (PDF) <span class="arrow">↓</span></a>
+        <a href="cv/carlos-moran-cv.pdf" class="btn btn-ghost" download="Carlos-Moran-CV.pdf" type="application/pdf">Descargar CV (PDF) <span class="arrow">↓</span></a>
       </div>
     </div>
   </section>
@@ -769,6 +769,7 @@ const COMMANDS = [
   { label: 'Cambiar tema claro / oscuro', hint: 'acción', run: toggleTheme },
   { label: 'Copiar email', hint: 'acción', run: () => navigator.clipboard?.writeText('contact@carlosmoran.dev') },
   { label: 'Abrir GitHub', hint: 'enlace', run: () => window.open('https://github.com/carlos55ml', '_blank', 'noopener') },
+  { label: 'Descargar CV', hint: 'acción', run: () => { const l = document.createElement('a'); l.href = 'cv/carlos-moran-cv.pdf'; l.download = 'Carlos-Moran-CV.pdf'; l.click(); } },
   { label: 'Abrir LinkedIn', hint: 'enlace', run: () => window.open('https://www.linkedin.com/in/carlos-alberto-moran-lozano-2076a3186', '_blank', 'noopener') },
 ];
 const cmdBg = $('#cmdk-bg'), cmdIn = $('#cmdk-input'), cmdList = $('#cmdk-list');
