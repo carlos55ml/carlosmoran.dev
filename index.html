@@ -283,6 +283,12 @@
   .drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
   .drawer h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; margin: .75rem 0 1.25rem; }
   .drawer .shot { border-radius: 16px; overflow: hidden; aspect-ratio: 16/10; margin: 2rem 0; }
+  .gallery { display: grid; gap: 1.25rem; margin: -0.75rem 0 2rem; }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+  .gallery figcaption { font: .7rem var(--mono); color: var(--muted); margin-top: .45rem; }
+  .g-phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+  .g-phones img { border-radius: 18px; }
   .drawer .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .drawer .meta div { font-size: .9rem; }
   .drawer h3 { font-family: var(--mono); font-weight: 500; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 2rem 0 .6rem; }
@@ -572,12 +578,20 @@ const PROJECTS = [
   {
     id: 'delifast', filters: ['destacado', 'android'], badge: 'Proyecto final DAM', title: 'DeliFast', kind: 'API · Web · Android',
     desc: 'Plataforma de pedidos y reparto para pequeños negocios de hostelería: API, panel web y app Android.',
-    tags: ['Spring Boot', 'Next.js', 'Kotlin', 'Supabase'], demo: null,
-    repos: [
-      { label: 'Backend', href: 'https://github.com/carlos55ml/delifast-backend' },
-      { label: 'Web', href: 'https://github.com/carlos55ml/delifast-web' },
-      { label: 'App', href: 'https://github.com/carlos55ml/delifast-app' }
+    tags: ['Spring Boot', 'Next.js', 'Kotlin', 'Supabase'], demo: null, repos: [],
+    links: [
+      { label: 'Ver landing', href: 'https://delifast.es' },
+      { label: 'Ver demo', href: 'https://demo.delifast.es' }
     ],
+    shot: 'img/projects/delifast-pedidos.webp',
+    gallery: {
+      wide: [{ src: 'img/projects/delifast-estadisticas.webp', caption: 'Panel del negocio · Estadísticas' }],
+      phones: [
+        { src: 'img/projects/delifast-app-inicio.webp', caption: 'App cliente · Inicio' },
+        { src: 'img/projects/delifast-app-seguimiento.webp', caption: 'App cliente · Seguimiento' },
+        { src: 'img/projects/delifast-repartidor.webp', caption: 'Repartidor · Mis pedidos' }
+      ]
+    },
     grad: ['#2563eb', '#0b1f5c'], year: '2026', role: 'Full stack · en desarrollo',
     problem: 'Los pequeños negocios de hostelería necesitan gestionar pedidos y repartos sin depender de grandes plataformas.',
     solution: 'API REST con Java 21 y Spring Boot sobre Supabase (PostgreSQL, Auth y Realtime), panel web en Next.js para negocios, repartidores y administración, y app Android en Kotlin con Jetpack Compose para los clientes.',
@@ -704,7 +718,7 @@ let lastFocus = null;
 function openCase(id) {
   const p = PROJECTS.find(x => x.id === id);
   const filterLabel = p.badge || FILTER_LABEL[p.filters[0]];
-  const links = [
+  const links = p.links ? p.links.map((l, i) => `<a class="btn ${i ? 'btn-ghost' : 'btn-primary'}" href="${l.href}" target="_blank" rel="noopener">${esc(l.label)} <span class="arrow">↗</span></a>`).join('') : [
     p.demo ? `<a class="btn btn-primary" href="${p.demo}" target="_blank" rel="noopener">Ver demo <span class="arrow">↗</span></a>` : '',
     ...p.repos.map(r => `<a class="btn btn-ghost" href="${r.href}" target="_blank" rel="noopener">${esc(r.label === 'Código' ? 'Código' : 'Código · ' + r.label)} <span class="arrow">↗</span></a>`)
   ].join('');
@@ -717,6 +731,10 @@ function openCase(id) {
     <h2 id="drawer-title">${esc(p.title)}</h2>
     <p style="color:var(--muted)">${esc(p.desc)}</p>
     <div class="shot">${thumbHTML(p)}</div>
+    ${p.gallery ? `<div class="gallery">
+      ${(p.gallery.wide || []).map(g => `<figure class="g-wide"><img src="${g.src}" alt="${esc(g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}
+      ${p.gallery.phones ? `<div class="g-phones">${p.gallery.phones.map(g => `<figure><img src="${g.src}" alt="${esc(g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>` : ''}
+    </div>` : ''}
     <div class="meta">
       <div><span class="label">Año</span><br>${esc(p.year)}</div>
       <div><span class="label">Rol</span><br>${esc(p.role)}</div>
